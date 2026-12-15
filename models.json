@@ -1,0 +1,80 @@
+[
+  {
+    "id": "bochka-3",
+    "model": "КБаня Бочка 3",
+    "length_mm": 3000,
+    "width_or_diameter_mm": 2400,
+    "width_measure": "diameter",
+    "price_rub": 424400,
+    "price_checked": "2026-12-15",
+    "layout_ru": "Круглый корпус. Крытое крыльцо 1,2 м входит в длину. Глубина парной 1,7 м.",
+    "included_ru": "Монтаж и одна печь на выбор (дровяная или электрическая)",
+    "delivery_ru": "Отдельно, индивидуальный расчёт",
+    "source_url": "https://krepost-wood.ru/bani-anapa/bochka-3/"
+  },
+  {
+    "id": "kvadro-3",
+    "model": "КБаня Квадро 3",
+    "length_mm": 3000,
+    "width_or_diameter_mm": 2400,
+    "width_measure": "width",
+    "price_rub": 452400,
+    "price_checked": "2026-12-15",
+    "layout_ru": "Скруглённые углы. Крытое крыльцо 1,2 м входит в длину. Глубина парной 1,7 м.",
+    "included_ru": "Монтаж и одна печь на выбор (дровяная или электрическая)",
+    "delivery_ru": "Отдельно, индивидуальный расчёт",
+    "source_url": "https://krepost-wood.ru/bani-anapa/kvadro-3/"
+  },
+  {
+    "id": "mini-3",
+    "model": "КБаня Мини 3",
+    "length_mm": 3000,
+    "width_or_diameter_mm": 2400,
+    "width_measure": "width",
+    "price_rub": 638500,
+    "price_checked": "2026-12-15",
+    "layout_ru": "Каркас. Боковой вход в парную, панорамное окно и двухъярусный полок.",
+    "included_ru": "Монтаж и одна печь на выбор (дровяная или электрическая)",
+    "delivery_ru": "Отдельно, индивидуальный расчёт",
+    "source_url": "https://krepost-wood.ru/bani-anapa/mini-3/"
+  },
+  {
+    "id": "brus-3-1",
+    "model": "КБаня БРУС 3.1",
+    "length_mm": 3000,
+    "width_or_diameter_mm": 2400,
+    "width_measure": "width",
+    "price_rub": 670700,
+    "price_checked": "2026-12-15",
+    "layout_ru": "Вход сразу в парную. Парная около 6,43 м², липовая отделка.",
+    "included_ru": "Монтаж и одна печь на выбор (дровяная или электрическая)",
+    "delivery_ru": "Отдельно, индивидуальный расчёт",
+    "source_url": "https://krepost-wood.ru/bani-anapa/brus-3-1/"
+  },
+  {
+    "id": "brus-3",
+    "model": "КБаня БРУС 3",
+    "length_mm": 5000,
+    "width_or_diameter_mm": 2400,
+    "width_measure": "width",
+    "price_rub": 812300,
+    "price_checked": "2026-12-15",
+    "layout_ru": "Предбанник около 3,2 м², парная около 7,4 м² с панорамным окном.",
+    "included_ru": "Монтаж и одна печь на выбор (дровяная или электрическая)",
+    "delivery_ru": "Отдельно, индивидуальный расчёт",
+    "source_url": "https://krepost-wood.ru/bani-anapa/brus-3/"
+  },
+  {
+    "id": "k-banya-3",
+    "model": "КБаня 3",
+    "length_mm": 6000,
+    "width_or_diameter_mm": 2400,
+    "width_measure": "width",
+    "price_rub": 1044000,
+    "price_checked": "2026-12-15",
+    "layout_ru": "Комната отдыха около 6 м², душевая 0,9 × 1 м, парная 5 м².",
+    "included_ru": "Монтаж и одна печь на выбор (дровяная или электрическая)",
+    "delivery_ru": "Отдельно, индивидуальный расчёт",
+    "source_url": "https://krepost-wood.ru/bani-anapa/k-banya-3/"
+  }
+]

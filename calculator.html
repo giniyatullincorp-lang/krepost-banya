@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор площади бани с душевой и санузлом · Крепость</title>
+<meta name="description" content="Расчёт площадей четырёх помещений по размерам корпуса и толщине стен. Исходный эскиз бани 7 × 2,4 м в Анапе.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#1c3732;font:16px/1.45 system-ui,-apple-system,Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1120px;margin:auto;padding:30px 28px 48px}header,footer,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:16px}header{font-size:13px;letter-spacing:.12em;font-weight:750;border-bottom:1px solid #acbcb4;padding-bottom:17px}header span:first-child:before{content:"";display:inline-block;width:9px;height:15px;vertical-align:-2px;margin-right:9px;background:#ce652d}a{color:#1a584d;text-underline-offset:4px}h1{font-size:clamp(29px,4vw,47px);letter-spacing:-.04em;line-height:1.1;margin:29px 0 13px}p{margin:0 0 15px;color:#45615b}h2{font-size:20px;margin:0}section{display:grid;gap:18px;grid-template-columns:36% 1fr;margin:26px 0 20px}.panel,.result{border-radius:18px;padding:24px}.panel{background:#fff}.result{background:#163c35;color:#fff}.result p{color:#d7e6db}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin-top:20px}label{font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;gap:6px}input,button{font:inherit;font-size:17px;color:inherit;border-radius:9px;padding:10px 12px;border:1px solid #adbbb5;width:100%;background:#fbfcfa;min-width:0}input:focus-visible,button:focus-visible{outline:3px solid #d87735}button{cursor:pointer;font-size:15px;width:auto;background:none;font-weight:650}button:hover{background:#f6f1e6}input[aria-invalid=true]{border:2px solid #ac360e}.head{align-items:flex-start}.head small{font-size:13px}.sub{font-size:14px;margin:17px 0}.panel .row{flex-wrap:wrap;justify-content:flex-start;gap:8px}.totals{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px;color:#d7e6db}.totals b{display:block;color:white;font-size:clamp(22px,3.7vw,38px);letter-spacing:-.04em}.totals div:last-child b{color:#ffd19e}.map{display:grid;height:105px;gap:5px;margin:20px 0 4px;font-weight:650}.map span{display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;border-radius:4px;background:#d5ebe6;color:#18362f;font-size:14px;line-height:1.35;overflow:hidden;padding:1px}.map span:first-child{background:#edbd83;grid-row:1/3}.map span:last-child{background:#f7ebd4;grid-row:1/3;grid-column:3}.map .wc{background:#e5f0ef}.mapnote{font-size:12px}.result table{border-collapse:collapse;width:100%;font-size:15px}.result td,.result th{padding:8px 0;text-align:right;border-bottom:1px solid #42645a}.result th{color:#d7e6db;font-size:13px;font-weight:500}.result tr>:first-child{text-align:left}.result .sub{margin:12px 0 0}#warning{color:#ffe1c3;font-size:18px}#error{padding:18px;background:#ffeadb;border-radius:8px;color:#6c2a0e}summary{cursor:pointer;font-weight:650}details p{margin-top:14px}footer{align-items:flex-start;border-top:1px solid #acbcb4;margin-top:23px;padding-top:19px;font-size:14px}footer p{max-width:740px}footer a{white-space:nowrap}.small{font-size:14px}#error[hidden],[hidden]{display:none!important}
+@media(max-width:770px){main{padding:18px 14px 25px}section{grid-template-columns:1fr;margin:16px 0}.panel,.result{padding:18px}header{font-size:11px;letter-spacing:.07em}footer{display:block}.map span{font-size:12px}.result table{font-size:13px}.result th{font-size:11px}.totals{font-size:12px}.fields{margin-top:14px;gap:11px 14px}.sub{font-size:13px}.map{margin-top:14px;height:90px}h1{margin-top:20px}.panel button{width:100%}}
+@media(max-width:359px){.panel,.result{padding:12px}.result table{font-size:12px}label{font-size:12px}}
+@media print{*{print-color-adjust:exact}button{display:none}main{padding:0}section{grid-template-columns:36% 1fr}.panel,.result{padding:12px}footer{display:block}h1{font-size:30px}}
+</style>
+</head>
+<body><main>
+<header><span>КРЕПОСТЬ / АНАПА</span><span>ЭСКИЗ 01</span></header>
+<h1>Сколько места останется внутри бани?</h1>
+<p>Исходный пример — баня 7 × 2,4 м. Меняйте размеры, чтобы увидеть, как стены и перегородки влияют на площадь четырёх помещений.</p>
+<noscript>Для расчёта нужен JavaScript. Формула и исходный пример приведены в README.</noscript>
+<section>
+<form class="panel" id="parameters">
+<div class="head"><h2>Размеры</h2><small>в миллиметрах</small></div>
+<div class="fields">
+<label>Длина корпуса<input value="7000" inputmode="numeric" id="L" maxlength="5"></label>
+<label>Ширина корпуса<input value="2400" inputmode="numeric" id="W" maxlength="5"></label>
+<label>Наружная стена<input value="200" inputmode="numeric" id="E" maxlength="5"></label>
+<label>Перегородка<input value="100" inputmode="numeric" id="P" maxlength="5"></label>
+<label>Длина парной<input value="1900" inputmode="numeric" id="S" maxlength="5"></label>
+<label>Длина блока с душем<input value="1400" inputmode="numeric" id="M" maxlength="5"></label>
+</div>
+<p class="sub">Корпус измеряйте по готовому фасаду. Парную и блок с душем — между внутренними поверхностями стен. Душевая и санузел делят ширину поровну.</p>
+<div class="row"><button type="reset">Вернуть эскиз 7 × 2,4 м</button></div>
+</form>
+<div class="result" aria-live="polite" aria-atomic="true">
+<div id="error" role="alert" hidden></div>
+<div id="output" hidden>
+<div class="totals"><div>По фасаду<b id="gross"></b></div><div>По помещениям<b id="sum"></b></div></div>
+<div id="map" class="map" aria-hidden="true"><span>Парная</span><span>Душ</span><span class="wc">Санузел</span><span>Отдых</span></div>
+<p class="mapnote">Схема расположения. Толщина линий условная.</p>
+<table aria-label="Площади комнат"><thead><tr><th>Помещение</th><th>Размеры, мм</th><th>м²</th></tr></thead><tbody id="rooms"></tbody></table>
+<p class="sub" id="loss"></p>
+</div></div>
+</section>
+<details open><summary>Как получился результат</summary>
+<p id="method"></p>
+<p class="small">Площадь помещения включает место под мебелью и печью. Полосы стен с дверными проёмами исключены. Итог считается до округления. Входная площадка и ступень исходного эскиза выступают на 1,41 м и в расчёт корпуса не входят.</p>
+</details>
+<footer><p>Это геометрический расчёт. Он не проверяет удобство проходов, несущую способность, размещение печи и инженерных систем. Для изготовления нужен рабочий проект.</p><a href="https://krepost-wood.ru/bani-anapa/">Серийные бани ↗</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const entries=[...document.querySelectorAll("input")];
+const area=n=>(n>0 && n<5000?"< 0,01":(n/1e6).toFixed(2).replace(".",","));
+const mm=n=>String(n).replace(".",",");
+function calc(){
+ const nums=entries.map(i=>{let s=i.value.trim();let ok=/^[0-9]{1,5}$/.test(s)&&Number(s)>0;i.setAttribute("aria-invalid",String(!ok));return ok?Number(s):0});
+ const [L,W,E,P,S,M]=nums;
+ const w=W-2*E,l=L-2*E,r=l-2*P-S-M,d=(w-P)/2;
+ let error="";
+ if(nums.includes(0))error="Заполните все поля целыми положительными числами в миллиметрах.";
+ else if(d<=0)error="После вычета стен и перегородки не осталось ширины для душевой и санузла.";
+ else if(r<=0)error="Для комнаты отдыха не осталось длины. Увеличьте корпус или уменьшите длину других помещений.";
+ el("error").textContent=error;
+ el("error").hidden=!error;
+ el("output").hidden=!!error;
+ el("method").textContent="";
+ if(error)return;
+ const rooms=[["Парная",S,w],["Душевая",M,d],["Санузел",M,d],["Отдых",r,w]];
+ const total=rooms.reduce((v,[name,x,y])=>v+x*y,0);
+ el("rooms").replaceChildren();
+ for(const [name,x,y] of rooms){const tr=el("rooms").insertRow();for(const val of [name,mm(x)+" × "+mm(y),area(x*y)])tr.insertCell().textContent=val}
+ el("gross").textContent=area(L*W)+" м²";
+ el("sum").textContent=area(total)+" м²";
+ el("loss").textContent="Стены и перегородки занимают "+area(L*W-total)+" м² по плану.";
+ el("method").textContent="Внутри корпуса "+l+" × "+w+" мм. Две поперечные перегородки и перегородка между душевой и санузлом занимают "+area((2*w+M)*P)+" м². На комнату отдыха остаётся "+l+" − 2 × "+P+" − "+S+" − "+M+" = "+r+" мм длины.";
+ el("map").style.gridTemplateColumns=[S,M,r].map(x=>"minmax(26%,"+x+"fr)").join(" ");
+}
+el("parameters").addEventListener("input",calc);
+el("parameters").addEventListener("reset",()=>setTimeout(calc,0));
+el("parameters").addEventListener("submit",e=>{e.preventDefault();calc()});
+calc();
+</script>
+</body></html>
